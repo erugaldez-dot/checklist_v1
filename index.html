@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Checklist Equipos — Grupo Pafal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700;800;900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{
+  --navy:#0f2540;--navy2:#1a3a5c;--navy3:#1e4976;
+  --green:#1b7a34;--gl:#e6f4ea;--gb:#86c995;
+  --red:#b71c1c;--rl:#fce8e8;--rb:#e57373;
+  --amber:#e65100;--al:#fff3e0;--ab:#ffb74d;
+  --bg:#f0f2f7;--card:#ffffff;--border:#dde3ee;
+  --txt:#0d1b2a;--muted:#556070;--hint:#8fa0b5;
+  --sh:0 2px 8px rgba(15,37,64,.07),0 1px 3px rgba(15,37,64,.04);
+  --sh-lg:0 8px 32px rgba(15,37,64,.12),0 2px 8px rgba(15,37,64,.06);
+  --radius:18px;--radius-sm:12px;
+}
+html,body{width:100%;min-height:100vh;overflow-x:hidden;background:var(--bg);
+  font-family:'DM Sans',sans-serif;color:var(--txt)}
+
+/* ── HEADER ── */
+.hdr{background:linear-gradient(160deg,#061828 0%,var(--navy) 45%,var(--navy3) 100%);
+  padding:0 0 14px;position:sticky;top:0;z-index:100;box-shadow:0 6px 24px rgba(0,0,0,.28)}
+.hdr-logos{padding:12px 16px 10px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.logo-txt{background:rgba(255,255,255,.96);border-radius:11px;padding:7px 13px;
+  font-weight:900;font-size:14px;letter-spacing:1px;color:var(--navy);box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.logo-txt span{font-weight:400;font-size:9px;display:block;letter-spacing:2.5px;color:#1b7a5a}
+.hdr-mid{flex:1;text-align:center}
+.hdr-mid h1{font-size:12px;font-weight:800;color:#fff;letter-spacing:.8px;text-transform:uppercase;line-height:1.3}
+.hdr-mid .sub{font-size:9px;color:rgba(255,255,255,.45);margin-top:2px;letter-spacing:.3px}
+.hdr-ico{width:42px;height:42px;border-radius:11px;background:rgba(255,255,255,.09);
+  border:1px solid rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center}
+.hdr-ico i{font-size:22px;color:#7fd4a0}
+.hdr-strip{margin:0 14px;background:rgba(255,255,255,.09);border-radius:15px;
+  padding:11px 16px;display:flex;justify-content:space-between;align-items:center;
+  border:1px solid rgba(255,255,255,.15)}
+.hs-item .lbl{font-size:9px;color:rgba(255,255,255,.55);text-transform:uppercase;letter-spacing:.7px;font-weight:600}
+.hs-item .num{font-size:26px;font-weight:800;color:#fff;line-height:1.1;letter-spacing:-1px;font-variant-numeric:tabular-nums}
+.hs-item .num small{font-size:11px;font-weight:500;letter-spacing:0;color:rgba(255,255,255,.5)}
+
+/* ── NAV ── */
+.nav{display:flex;background:var(--card);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:99}
+.nb{flex:1;padding:10px 2px 9px;font-size:9px;font-weight:700;border:none;background:transparent;
+  color:var(--hint);cursor:pointer;border-bottom:2.5px solid transparent;text-align:center;min-height:56px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  text-transform:uppercase;letter-spacing:.5px;transition:.2s;font-family:'DM Sans',sans-serif}
+.nb i{font-size:23px}
+.nb.on{color:var(--navy2);border-bottom-color:var(--navy2)}
+
+.page{display:none;padding:16px 14px 80px;max-width:640px;margin:0 auto}.page.on{display:block}
+
+.card{background:var(--card);border-radius:var(--radius);padding:18px;margin-bottom:14px;
+  box-shadow:var(--sh);border:1px solid var(--border)}
+.ct{font-size:10px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.7px;
+  margin-bottom:14px;display:flex;align-items:center;gap:7px}
+.ct i{font-size:17px;color:var(--navy2)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+label.fl{font-size:10.5px;font-weight:700;color:var(--muted);text-transform:uppercase;
+  letter-spacing:.5px;display:block;margin-bottom:6px}
+input.fi,select.fi,textarea.fi{width:100%;padding:13px 14px;border:1.5px solid var(--border);
+  border-radius:var(--radius-sm);font-size:16px;font-family:'DM Sans',sans-serif;background:#fafbfd;
+  color:var(--txt);outline:none;transition:.2s;-webkit-appearance:none}
+input.fi:focus,select.fi:focus,textarea.fi:focus{border-color:var(--navy3);background:#fff}
+.fgrp{margin-bottom:13px}
+
+/* ── SELECCIÓN DE EQUIPO ── */
+.tsel{display:grid;gap:11px}
+.tcard{display:flex;align-items:center;gap:14px;padding:17px 16px;border-radius:var(--radius);
+  border:1.5px solid var(--border);background:var(--card);cursor:pointer;box-shadow:var(--sh);
+  transition:.15s;font-family:'DM Sans',sans-serif;text-align:left;width:100%}
+.tcard:active{transform:scale(.98)}
+.tcard .tico{width:54px;height:54px;border-radius:14px;display:flex;align-items:center;
+  justify-content:center;flex-shrink:0}
+.tcard .tico i{font-size:30px}
+.tcard .tname{font-size:16.5px;font-weight:800;letter-spacing:-.2px}
+.tcard .tsub{font-size:11px;color:var(--hint);margin-top:2px}
+.tcard .tgo{margin-left:auto;color:var(--hint);font-size:22px}
+
+/* ── CHECKLIST ── */
+.chk-top{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.chk-back{width:42px;height:42px;border-radius:11px;border:1.5px solid var(--border);
+  background:var(--card);color:var(--navy2);font-size:20px;cursor:pointer;flex-shrink:0}
+.chk-tit{font-size:17px;font-weight:800;letter-spacing:-.3px}
+.chk-sub{font-size:11px;color:var(--hint)}
+.prog-card{background:var(--navy);border-radius:var(--radius);padding:14px 17px;margin-bottom:14px;
+  color:#fff;position:sticky;top:57px;z-index:50;box-shadow:var(--sh-lg)}
+.prog-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.prog-lbl{font-size:10px;text-transform:uppercase;letter-spacing:.6px;color:rgba(255,255,255,.6);font-weight:700}
+.prog-num{font-size:15px;font-weight:800;font-variant-numeric:tabular-nums}
+.prog-track{height:8px;background:rgba(255,255,255,.15);border-radius:4px;overflow:hidden}
+.prog-fill{height:100%;background:#7fd4a0;border-radius:4px;transition:width .3s}
+
+.sec{background:var(--card);border-radius:var(--radius);border:1px solid var(--border);
+  box-shadow:var(--sh);margin-bottom:12px;overflow:hidden}
+.sec-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:13px 15px;
+  background:#f6f8fc;border-bottom:1px solid var(--border)}
+.sec-name{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:var(--navy2);
+  display:flex;align-items:center;gap:7px}
+.sec-name i{font-size:17px}
+.sec-ok{border:none;border-radius:10px;background:var(--green);color:#fff;font-size:11.5px;
+  font-weight:800;padding:9px 13px;cursor:pointer;font-family:'DM Sans',sans-serif;
+  display:flex;align-items:center;gap:5px;letter-spacing:.3px;transition:.15s}
+.sec-ok:active{transform:scale(.95)}
+.sec-ok.done{background:var(--gl);color:var(--green);border:1.5px solid var(--gb)}
+.itm{display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:11px 15px;border-bottom:1px solid #f0f3f9}
+.itm:last-child{border-bottom:none}
+.itm-name{font-size:14px;font-weight:600;line-height:1.3;flex:1}
+.itm-name .crit{color:var(--red);font-weight:900}
+.itm-btns{display:flex;gap:6px;flex-shrink:0}
+.ib{width:46px;height:42px;border-radius:10px;border:1.5px solid var(--border);background:#fafbfd;
+  font-size:12px;font-weight:900;color:var(--hint);cursor:pointer;font-family:'DM Sans',sans-serif;
+  transition:.12s;letter-spacing:.3px}
+.ib:active{transform:scale(.92)}
+.ib.ok.on{background:var(--green);border-color:var(--green);color:#fff}
+.ib.lv.on{background:var(--amber);border-color:var(--amber);color:#fff}
+.ib.gr.on{background:var(--red);border-color:var(--red);color:#fff}
+.itm.f-lv{background:var(--al)}
+.itm.f-gr{background:var(--rl)}
+
+.crit-banner{display:none;background:linear-gradient(90deg,var(--red),#d32f2f);color:#fff;
+  border-radius:var(--radius-sm);padding:13px 15px;font-size:13px;font-weight:800;margin-bottom:12px;
+  align-items:center;gap:10px;animation:pulse-alert 1.5s infinite}
+.crit-banner i{font-size:24px;flex-shrink:0}
+@keyframes pulse-alert{0%,100%{opacity:1}50%{opacity:.75}}
+
+.btn{width:100%;padding:16px;border:none;border-radius:var(--radius-sm);font-size:15px;
+  font-weight:800;cursor:pointer;font-family:'DM Sans',sans-serif;letter-spacing:.3px;
+  display:flex;align-items:center;justify-content:center;gap:8px;transition:.15s}
+.btn:active{transform:scale(.98)}
+.btn-navy{background:linear-gradient(135deg,var(--navy2),var(--navy3));color:#fff;box-shadow:var(--sh-lg)}
+.btn-navy:disabled{background:#c4ccd9;box-shadow:none;cursor:not-allowed}
+.btn-ghost{background:var(--card);color:var(--navy2);border:1.5px solid var(--border)}
+
+/* ── DASHBOARD ── */
+.dash-eq{background:var(--card);border-radius:var(--radius);border:1px solid var(--border);
+  box-shadow:var(--sh);margin-bottom:12px;overflow:hidden}
+.de-hd{display:flex;align-items:center;gap:12px;padding:14px 16px}
+.de-ico{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.de-ico i{font-size:25px}
+.de-name{font-size:15.5px;font-weight:800;letter-spacing:-.2px}
+.de-sub{font-size:11px;color:var(--hint);margin-top:1px}
+.de-badge{margin-left:auto;padding:6px 12px;border-radius:9px;font-size:10.5px;font-weight:900;
+  letter-spacing:.4px;text-transform:uppercase;flex-shrink:0}
+.b-ok{background:var(--gl);color:var(--green);border:1px solid var(--gb)}
+.b-lv{background:var(--al);color:var(--amber);border:1px solid var(--ab)}
+.b-gr{background:var(--rl);color:var(--red);border:1px solid var(--rb)}
+.b-na{background:#eef1f7;color:var(--hint);border:1px solid var(--border)}
+.de-grid{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #f0f3f9}
+.de-cell{padding:11px 16px;border-bottom:1px solid #f0f3f9}
+.de-cell:nth-child(odd){border-right:1px solid #f0f3f9}
+.de-cell .l{font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:.6px;color:var(--hint)}
+.de-cell .v{font-size:13.5px;font-weight:700;margin-top:2px;line-height:1.3}
+.de-fallas{padding:11px 16px;background:#fffaf5;border-top:1px solid var(--border);font-size:12px}
+.de-fallas b{font-size:10px;text-transform:uppercase;letter-spacing:.5px;color:var(--amber)}
+.de-fallas.gr{background:#fdf3f3}
+.de-fallas.gr b{color:var(--red)}
+.de-fallas ul{margin:5px 0 0 16px;color:var(--muted);line-height:1.55}
+
+.kpi-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.kpi{background:var(--card);border-radius:var(--radius-sm);border:1px solid var(--border);
+  padding:13px 8px;text-align:center;box-shadow:var(--sh)}
+.kpi .n{font-size:27px;font-weight:900;letter-spacing:-1px;line-height:1;font-variant-numeric:tabular-nums}
+.kpi .l{font-size:8.5px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:var(--hint);margin-top:5px}
+
+/* ── HISTORIAL ── */
+.mi{display:flex;gap:12px;padding:13px 0;border-bottom:1px solid #f0f3f9}
+.mi:last-child{border-bottom:none}
+.mi-ico{width:40px;height:40px;border-radius:11px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.mi-ico i{font-size:20px}
+.ico-ok{background:var(--gl);color:var(--green)}
+.ico-lv{background:var(--al);color:var(--amber)}
+.ico-gr{background:var(--rl);color:var(--red)}
+.mi-body{flex:1;min-width:0}
+.mi-row{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.mi-eq{font-size:14px;font-weight:800}
+.mi-sub{font-size:11.5px;color:var(--hint);margin-top:2px;line-height:1.4}
+.sbadge{display:inline-flex;align-items:center;gap:4px;font-size:9.5px;font-weight:800;
+  padding:3px 8px;border-radius:7px;margin-top:5px;text-transform:uppercase;letter-spacing:.3px}
+.sb-ok{background:var(--gl);color:var(--green)}
+.sb-pend{background:var(--al);color:var(--amber)}
+.empty{text-align:center;padding:34px 10px;color:var(--hint)}
+.empty i{font-size:38px;opacity:.4}
+.empty p{font-size:12.5px;margin-top:8px}
+
+/* ── CONFIG ── */
+.eq-item{display:flex;align-items:center;gap:8px;padding:10px 12px;background:#fafbfd;
+  border:1px solid var(--border);border-radius:10px;margin-bottom:7px;font-size:13.5px;font-weight:600}
+.eq-item span{flex:1}
+.eq-del,.eq-edit{border:none;background:transparent;cursor:pointer;padding:6px}
+.eq-del{color:var(--red)}.eq-edit{color:var(--navy3)}
+.diag{background:#0d1b2a;border-radius:var(--radius-sm);padding:13px;font-family:'DM Mono',monospace;
+  font-size:11px;color:#7fd4a0;line-height:1.7;max-height:220px;overflow-y:auto;white-space:pre-wrap;word-break:break-all}
+
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(80px);
+  background:var(--navy);color:#fff;padding:13px 22px;border-radius:13px;font-size:13.5px;
+  font-weight:700;box-shadow:var(--sh-lg);opacity:0;transition:.3s;z-index:999;max-width:90%;text-align:center}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+.toast.t-ok{background:var(--green)}.toast.t-err{background:var(--red)}.toast.t-info{background:var(--navy2)}
+.overlay{display:none;position:fixed;inset:0;background:rgba(13,27,42,.75);z-index:998;
+  align-items:center;justify-content:center;flex-direction:column;gap:14px}
+.spin{width:44px;height:44px;border:4px solid rgba(255,255,255,.2);border-top-color:#7fd4a0;
+  border-radius:50%;animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.overlay p{color:#fff;font-size:13.5px;font-weight:700}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="hdr">
+  <div class="hdr-logos">
+    <div class="logo-txt">PAFAL<span>GRUPO</span></div>
+    <div class="hdr-mid">
+      <h1>Checklist Diario Equipos</h1>
+      <div class="sub" id="hdr-fecha"></div>
+    </div>
+    <div class="hdr-ico"><i class="ti ti-clipboard-check"></i></div>
+  </div>
+  <div class="hdr-strip">
+    <div class="hs-item"><div class="lbl">Checklists hoy</div><div class="num" id="hdr-hoy">0</div></div>
+    <div class="hs-item" style="text-align:center"><div class="lbl">En mantención</div><div class="num" id="hdr-graves" style="color:#ff8a80">0</div></div>
+    <div class="hs-item" style="text-align:right"><div class="lbl">Pend. sync</div><div class="num" id="hdr-pend">0</div></div>
+  </div>
+</div>
+
+<!-- NAV -->
+<div class="nav">
+  <button class="nb on" onclick="goPage('chk')"><i class="ti ti-checklist"></i>Checklist</button>
+  <button class="nb" onclick="goPage('dash')"><i class="ti ti-layout-dashboard"></i>Panel</button>
+  <button class="nb" onclick="goPage('mant')"><i class="ti ti-tool"></i>Mantención</button>
+  <button class="nb" onclick="goPage('hist')"><i class="ti ti-history"></i>Historial</button>
+  <button class="nb" onclick="goPage('cfg')"><i class="ti ti-settings"></i>Config</button>
+</div>
+
+<!-- ══ PAGE: CHECKLIST ══ -->
+<div class="page on" id="page-chk">
+
+  <!-- paso 1: tipo -->
+  <div id="chk-paso1">
+    <div class="card">
+      <div class="ct"><i class="ti ti-hand-click"></i>¿Qué equipo vas a revisar?</div>
+      <div class="tsel">
+        <button class="tcard" onclick="elegirTipo('excavadora')">
+          <div class="tico" style="background:var(--gl)"><i class="ti ti-backhoe" style="color:var(--green)"></i></div>
+          <div><div class="tname">Excavadora</div><div class="tsub">Link-Belt 210 X2 / X3</div></div>
+          <i class="ti ti-chevron-right tgo"></i>
+        </button>
+        <button class="tcard" onclick="elegirTipo('cargador')">
+          <div class="tico" style="background:var(--al)"><i class="ti ti-bulldozer" style="color:var(--amber)"></i></div>
+          <div><div class="tname">Cargador Frontal</div><div class="tsub">JCB 455 / 456 ZX / 436 · John Deere</div></div>
+          <i class="ti ti-chevron-right tgo"></i>
+        </button>
+        <button class="tcard" onclick="elegirTipo('camion')">
+          <div class="tico" style="background:#e8f0fb"><i class="ti ti-truck" style="color:var(--navy3)"></i></div>
+          <div><div class="tname">Camión Tolva</div><div class="tsub">FAW F2642 / F4042 / F3237</div></div>
+          <i class="ti ti-chevron-right tgo"></i>
+        </button>
+      </div>
+    </div>
+    <div class="card" style="background:#f6f8fc">
+      <div style="display:flex;gap:10px;align-items:flex-start">
+        <i class="ti ti-info-circle" style="font-size:20px;color:var(--navy3);flex-shrink:0;margin-top:1px"></i>
+        <div style="font-size:12.5px;color:var(--muted);line-height:1.5">
+          <b>Cómo funciona:</b> presiona <b style="color:var(--green)">TODO OK</b> en cada sección si no hay fallas.
+          Solo marca <b style="color:var(--amber)">L</b> (leve) o <b style="color:var(--red)">G</b> (grave) en lo que esté malo.
+          Demora 3 minutos.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- paso 2: formulario -->
+  <div id="chk-paso2" style="display:none">
+    <div class="chk-top">
+      <button class="chk-back" onclick="volverPaso1()"><i class="ti ti-arrow-left"></i></button>
+      <div><div class="chk-tit" id="chk-titulo"></div><div class="chk-sub" id="chk-subtitulo"></div></div>
+    </div>
+
+    <div class="card">
+      <div class="ct"><i class="ti ti-id-badge-2"></i>Datos del turno</div>
+      <div class="fgrp"><label class="fl">Operador</label><select class="fi" id="f-operador"></select></div>
+      <div class="g2">
+        <div class="fgrp"><label class="fl">Equipo N°</label><select class="fi" id="f-equipo"></select></div>
+        <div class="fgrp"><label class="fl">Horómetro</label><input class="fi" id="f-horometro" type="number" inputmode="decimal" placeholder="Ej: 4521"></div>
+      </div>
+      <div class="g2">
+        <div class="fgrp" style="margin-bottom:0"><label class="fl">Ubicación / Sector</label><select class="fi" id="f-ubicacion"></select></div>
+        <div class="fgrp" style="margin-bottom:0"><label class="fl">Turno</label>
+          <select class="fi" id="f-turno"><option>Día</option><option>Noche</option></select></div>
+      </div>
+    </div>
+
+    <div class="prog-card">
+      <div class="prog-row">
+        <span class="prog-lbl">Avance de revisión</span>
+        <span class="prog-num"><span id="prog-n">0</span> / <span id="prog-t">0</span></span>
+      </div>
+      <div class="prog-track"><div class="prog-fill" id="prog-fill" style="width:0%"></div></div>
+    </div>
+
+    <div class="crit-banner" id="crit-banner">
+      <i class="ti ti-alert-octagon"></i>
+      <div>FALLA GRAVE EN ÍTEM CRÍTICO (*)<br><span style="font-weight:600;font-size:11.5px">El equipo NO debe operar hasta corregir. Avisa al jefe de planta.</span></div>
+    </div>
+
+    <div id="chk-secciones"></div>
+
+    <div class="card">
+      <div class="ct"><i class="ti ti-message-2"></i>Observaciones (opcional)</div>
+      <textarea class="fi" id="f-obs" rows="2" placeholder="Detalle de fallas u otra información..."></textarea>
+    </div>
+
+    <button class="btn btn-navy" id="btn-guardar" onclick="guardarChecklist()" disabled>
+      <i class="ti ti-device-floppy" style="font-size:19px"></i>GUARDAR CHECKLIST
+    </button>
+  </div>
+</div>
+
+<!-- ══ PAGE: DASHBOARD ══ -->
+<div class="page" id="page-dash">
+  <div class="kpi-row">
+    <div class="kpi"><div class="n" id="k-ok" style="color:var(--green)">0</div><div class="l">Operativos</div></div>
+    <div class="kpi"><div class="n" id="k-lv" style="color:var(--amber)">0</div><div class="l">Con obs. leves</div></div>
+    <div class="kpi"><div class="n" id="k-gr" style="color:var(--red)">0</div><div class="l">Detenidos / grave</div></div>
+  </div>
+  <button class="btn btn-ghost" style="margin-bottom:14px" onclick="recargarSheets()">
+    <i class="ti ti-refresh" style="font-size:18px"></i>Actualizar desde Sheets
+  </button>
+  <div id="dash-list"></div>
+</div>
+
+<!-- ══ PAGE: MANTENCIÓN ══ -->
+<div class="page" id="page-mant">
+  <div id="mant-activas"></div>
+
+  <div class="card">
+    <div class="ct"><i class="ti ti-tool"></i>Ingresar equipo a mantención</div>
+    <div class="g2">
+      <div class="fgrp"><label class="fl">Tipo</label>
+        <select class="fi" id="m-tipo" onchange="mantEquipos()">
+          <option value="excavadora">Excavadora</option>
+          <option value="cargador">Cargador Frontal</option>
+          <option value="camion">Camión Tolva</option>
+        </select></div>
+      <div class="fgrp"><label class="fl">Equipo</label><select class="fi" id="m-equipo"></select></div>
+    </div>
+    <div class="fgrp"><label class="fl">Motivo</label>
+      <select class="fi" id="m-motivo">
+        <option>Falla mecánica</option>
+        <option>Falla eléctrica</option>
+        <option>Falla hidráulica</option>
+        <option>Neumáticos</option>
+        <option>Mantención preventiva</option>
+        <option>Falla detectada en checklist</option>
+        <option>Otro</option>
+      </select></div>
+    <div class="fgrp"><label class="fl">Detalle de la falla</label>
+      <textarea class="fi" id="m-detalle" rows="2" placeholder="Ej: fuga en cilindro de levante, cambio de manguera..."></textarea></div>
+    <div class="fgrp"><label class="fl">Reportado por</label><select class="fi" id="m-reporta"></select></div>
+    <button class="btn btn-navy" onclick="abrirMantencion()">
+      <i class="ti ti-arrow-bar-to-down" style="font-size:19px"></i>INGRESAR A MANTENCIÓN
+    </button>
+  </div>
+
+  <div class="card">
+    <div class="ct"><i class="ti ti-report"></i>Mantenciones finalizadas (reportes)</div>
+    <div id="mant-hist"></div>
+  </div>
+</div>
+
+<!-- modal cierre mantención -->
+<div class="overlay" id="mant-modal" style="align-items:flex-end">
+  <div style="background:var(--card);border-radius:22px 22px 0 0;padding:20px 18px 26px;width:100%;max-width:640px;max-height:88vh;overflow-y:auto">
+    <div class="ct"><i class="ti ti-checkup-list"></i>Finalizar mantención</div>
+    <div id="mm-info" style="background:#f6f8fc;border:1px solid var(--border);border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.6;margin-bottom:13px"></div>
+    <div class="fgrp"><label class="fl">Trabajo realizado</label>
+      <textarea class="fi" id="mm-trabajo" rows="3" placeholder="Ej: se cambió manguera hidráulica y sello del cilindro..."></textarea></div>
+    <div class="fgrp"><label class="fl">Realizado por (mecánico / taller)</label>
+      <input class="fi" id="mm-mecanico" placeholder="Nombre o taller externo"></div>
+    <button class="btn btn-navy" onclick="cerrarMantencion()" style="margin-bottom:9px">
+      <i class="ti ti-circle-check" style="font-size:19px"></i>FINALIZAR Y GENERAR REPORTE</button>
+    <button class="btn btn-ghost" onclick="document.getElementById('mant-modal').style.display='none'">Cancelar</button>
+  </div>
+</div>
+
+<!-- ══ PAGE: HISTORIAL ══ -->
+<div class="page" id="page-hist">
+  <div class="card">
+    <div class="ct" style="margin-bottom:10px"><i class="ti ti-cloud"></i>Sincronización
+      <span style="margin-left:auto;display:flex;align-items:center;gap:6px;font-size:10px">
+        <span id="sync-dot" style="width:9px;height:9px;border-radius:50%;background:var(--hint);display:inline-block"></span>
+        <span id="sync-txt">—</span>
+      </span>
+    </div>
+    <button class="btn btn-ghost" onclick="recargarSheets()"><i class="ti ti-refresh"></i>Sincronizar ahora</button>
+  </div>
+  <div class="card"><div class="ct"><i class="ti ti-history"></i>Últimos checklists</div><div id="hist-list"></div></div>
+</div>
+
+<!-- ══ PAGE: CONFIG ══ -->
+<div class="page" id="page-cfg">
+  <div class="card">
+    <div class="ct"><i class="ti ti-users"></i>Operadores</div>
+    <div id="op-list"></div>
+    <div style="display:flex;gap:8px;margin-top:10px">
+      <input class="fi" id="op-nuevo" placeholder="Nombre operador" style="flex:1">
+      <button class="btn btn-navy" style="width:auto;padding:0 18px" onclick="agregarOperador()"><i class="ti ti-plus"></i></button>
+    </div>
+  </div>
+  <div class="card">
+    <div class="ct"><i class="ti ti-map-pin"></i>Ubicaciones / Sectores</div>
+    <div id="ub-list"></div>
+    <div style="display:flex;gap:8px;margin-top:10px">
+      <input class="fi" id="ub-nuevo" placeholder="Nombre sector" style="flex:1">
+      <button class="btn btn-navy" style="width:auto;padding:0 18px" onclick="agregarUbicacion()"><i class="ti ti-plus"></i></button>
+    </div>
+  </div>
+  <div class="card">
+    <div class="ct"><i class="ti ti-tractor"></i>Equipos por tipo</div>
+    <label class="fl">Tipo</label>
+    <select class="fi" id="cfg-tipo" onchange="renderEqCfg()" style="margin-bottom:10px">
+      <option value="excavadora">Excavadora</option>
+      <option value="cargador">Cargador Frontal</option>
+      <option value="camion">Camión Tolva</option>
+    </select>
+    <div id="eqcfg-list"></div>
+    <div style="display:flex;gap:8px;margin-top:10px">
+      <input class="fi" id="eq-nuevo" placeholder="Ej: JCB 456 ZX" style="flex:1">
+      <button class="btn btn-navy" style="width:auto;padding:0 18px" onclick="agregarEquipo()"><i class="ti ti-plus"></i></button>
+    </div>
+  </div>
+  <div class="card">
+    <div class="ct"><i class="ti ti-brand-google-drive"></i>Google Sheets</div>
+    <button class="btn btn-ghost" onclick="window.open(SHEET_LINK,'_blank')">
+      <i class="ti ti-external-link"></i>Abrir planilla en Google Sheets
+    </button>
+  </div>
+  <div class="card">
+    <div class="ct"><i class="ti ti-stethoscope"></i>Diagnóstico de conexión</div>
+    <button class="btn btn-ghost" onclick="diagnostico()" style="margin-bottom:10px"><i class="ti ti-plug-connected"></i>Probar conexión con Sheets</button>
+    <div class="diag" id="diag-out">Presiona "Probar conexión" para verificar el enlace con Google Sheets.</div>
+  </div>
+  <div class="card">
+    <div class="ct" style="color:var(--red)"><i class="ti ti-trash" style="color:var(--red)"></i>Zona de riesgo</div>
+    <button class="btn" style="background:var(--rl);color:var(--red);border:1.5px solid var(--rb)" onclick="borrarLocal()">
+      <i class="ti ti-eraser"></i>Borrar datos locales de este teléfono
+    </button>
+    <div style="font-size:11px;color:var(--hint);margin-top:8px;line-height:1.5">
+      Solo borra la copia local. Los datos ya enviados a Google Sheets no se pierden.
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<div class="overlay" id="overlay"><div class="spin"></div><p id="overlay-msg">Cargando...</p></div>
+
+<script>
+// ═══════════════════ CONFIGURACIÓN ═══════════════════
+// PEGA AQUÍ la URL del despliegue del Apps Script (termina en /exec)
+const SHEETS_URL = 'https://script.google.com/macros/s/AKfycbzDpOvD01ySTh7sez2F3MRvHamOC0VUOEKEOl5lgl5oC15QSMPmEpXSI2R6DItPHhcq/exec';
+const SHEET_LINK = 'https://docs.google.com/spreadsheets/d/1KJ8e3eJlTiwOn1m3uAtAkd0-eqWZbYRLHt4mOKJxgF8/edit';
+
+const SK='pafal_chk_registros', OK='pafal_chk_operadores', UK='pafal_chk_ubicaciones', EK='pafal_chk_equipos', MK='pafal_chk_mantenciones';
+
+// ═══════════════════ DEFINICIÓN DE CHECKLISTS ═══════════════════
+// crit:true = ítem crítico (*): falla GRAVE obliga a detener el equipo
+const CHECKLISTS = {
+  excavadora:{
+    nombre:'Excavadora', icono:'ti-backhoe',
+    secciones:[
+      {nombre:'Motor y fluidos', icono:'ti-engine', items:[
+        {t:'Nivel aceite motor'},
+        {t:'Nivel refrigerante'},
+        {t:'Fugas visibles (aceite / combustible / hidráulico)'},
+        {t:'Filtro de aire'},
+        {t:'Correas (tensión y estado)'}]},
+      {nombre:'Tren de rodaje', icono:'ti-settings-2', items:[
+        {t:'Tensión de orugas'},
+        {t:'Rodillos y guías'},
+        {t:'Zapatas y pernos de fijación'}]},
+      {nombre:'Brazo y giro', icono:'ti-crane', items:[
+        {t:'Pasadores y bujes (juego)'},
+        {t:'Cilindros hidráulicos (fugas)'},
+        {t:'Corona y motor de giro (ruido / fugas)'}]},
+      {nombre:'Cabina', icono:'ti-armchair', items:[
+        {t:'Asiento y cinturón de seguridad', crit:true},
+        {t:'Joystick y mandos (respuesta)'},
+        {t:'Vidrios, espejos y visibilidad'},
+        {t:'Panel de instrumentos'}]},
+      {nombre:'Seguridad', icono:'ti-shield-check', items:[
+        {t:'Alarma de retroceso y baliza', crit:true},
+        {t:'Extintor (carga y soporte)', crit:true},
+        {t:'Bocina'},
+        {t:'Luces de trabajo y servicio'},
+        {t:'Escalera y accesos (firmes / sin grasa)'}]},
+      {nombre:'General', icono:'ti-checkup-list', items:[
+        {t:'Engrase general'},
+        {t:'Cabina limpia y ordenada'},
+        {t:'Tarjeta de mantención visible'}]}
+    ]},
+  cargador:{
+    nombre:'Cargador Frontal', icono:'ti-bulldozer',
+    secciones:[
+      {nombre:'Motor', icono:'ti-engine', items:[
+        {t:'Nivel aceite motor'},
+        {t:'Nivel refrigerante'},
+        {t:'Filtro de aire (indicador)'},
+        {t:'Correas (tensión y estado)'},
+        {t:'Fugas visibles (aceite / combustible)'}]},
+      {nombre:'Neumáticos', icono:'ti-circle-dot', items:[
+        {t:'Estado neumáticos y llantas (4 ruedas)', crit:true},
+        {t:'Presión de neumáticos (visual)', crit:true},
+        {t:'Pernos de ruedas (sueltos / faltantes)', crit:true}]},
+      {nombre:'Balde y accionamiento', icono:'ti-shovel', items:[
+        {t:'Estado del balde y planchas laterales'},
+        {t:'Cuchillas y pernos de fijación'},
+        {t:'Pasadores y engrase'},
+        {t:'Cilindros levante y volteo (fugas)'}]},
+      {nombre:'Frenos y dirección', icono:'ti-hand-stop', items:[
+        {t:'Freno de servicio', crit:true},
+        {t:'Freno de estacionamiento', crit:true},
+        {t:'Dirección y articulación central (juego)'}]},
+      {nombre:'Cabina', icono:'ti-armchair', items:[
+        {t:'Asiento (estado)', crit:true},
+        {t:'Cinturón de seguridad', crit:true},
+        {t:'Vidrios y espejos'},
+        {t:'Mandos, marcadores y horómetro'}]},
+      {nombre:'Seguridad', icono:'ti-shield-check', items:[
+        {t:'Alarma de retroceso y baliza', crit:true},
+        {t:'Luces de servicio'},
+        {t:'Escala de acceso (estado / fijación)', crit:true},
+        {t:'Extintor'}]}
+    ]},
+  camion:{
+    nombre:'Camión Tolva', icono:'ti-truck',
+    secciones:[
+      {nombre:'Documentos', icono:'ti-license', items:[
+        {t:'Documentos al día (permiso, rev. técnica, seguro)'},
+        {t:'Patentes delantera y trasera'}]},
+      {nombre:'Motor y niveles', icono:'ti-engine', items:[
+        {t:'Niveles (aceite, hidráulico, refrigerante)'},
+        {t:'Fugas visibles (agua / aceite)'},
+        {t:'Arranque de motor y dirección'}]},
+      {nombre:'Neumáticos', icono:'ti-circle-dot', items:[
+        {t:'Estado neumáticos delanteros y traseros', crit:true},
+        {t:'Llantas y tuercas', crit:true},
+        {t:'Neumático de repuesto'}]},
+      {nombre:'Frenos', icono:'ti-hand-stop', items:[
+        {t:'Freno de servicio', crit:true},
+        {t:'Freno de estacionamiento', crit:true}]},
+      {nombre:'Tolva', icono:'ti-truck-loading', items:[
+        {t:'Estado de la tolva'},
+        {t:'Seguro de portalón', crit:true},
+        {t:'Soporte sujeción levante tolva'}]},
+      {nombre:'Cabina y seguridad', icono:'ti-shield-check', items:[
+        {t:'Cinturón de seguridad', crit:true},
+        {t:'Asiento y espejos retrovisores'},
+        {t:'Vidrios y luces (altas, bajas, freno, intermitentes)'},
+        {t:'Bocina y alarma de retroceso', crit:true},
+        {t:'Baliza pértiga'}]},
+      {nombre:'Emergencia', icono:'ti-first-aid-kit', items:[
+        {t:'Extintor'},
+        {t:'Botiquín'},
+        {t:'Gata, llave de rueda, cuñas, conos'}]},
+      {nombre:'Operador', icono:'ti-user-check', items:[
+        {t:'Me encuentro física y psicológicamente apto', crit:true}]}
+    ]}
+};
+
+const EQUIPOS_DEFAULT={
+  excavadora:['Link-Belt 210 X2','Link-Belt 210 X3'],
+  cargador:['JCB 455 ZX','JCB 456 ZX','JCB 436 (Engorda)','John Deere (arriendo)'],
+  camion:['FAW F2642','FAW F4042','FAW F3237']
+};
+const OPERADORES_DEFAULT=[
+  'ACUÑA CERDA OSCAR ANDRÉS',
+  'ACUÑA TRONCOSO JAVIER',
+  'ARAYA ARAVENA WALTER',
+  'COFRÉ MATÍAS',
+  'SALGADO OLATE LEONEL',
+  'SEPÚLVEDA SILVA JOSÉ MIGUEL',
+  'VIDAL CERDA JULIO CÉSAR'
+];
+const UBICACIONES_DEFAULT=['Planta chancado','Pozo / extracción','Acopios','Despacho','Otro'];
+
+// ═══════════════════ ESTADO ═══════════════════
+let tipoActual=null, respuestas={};
+const getRegs=()=>JSON.parse(localStorage.getItem(SK)||'[]');
+const saveRegs=r=>localStorage.setItem(SK,JSON.stringify(r));
+const getList=(k,d)=>JSON.parse(localStorage.getItem(k)||JSON.stringify(d));
+const saveList=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+
+// Fusiona los valores por defecto con lo que el teléfono tenga guardado,
+// para que operadores/equipos nuevos aparezcan sin reinstalar nada.
+function seedListas(){
+  let ops=getList(OK,[]).filter(o=>!/^Operador \d+$/.test(o)); // saca genéricos de versión antigua
+  OPERADORES_DEFAULT.forEach(o=>{if(!ops.includes(o))ops.push(o);});
+  saveList(OK,ops);
+  let ubs=getList(UK,[]);
+  UBICACIONES_DEFAULT.forEach(u=>{if(!ubs.includes(u))ubs.push(u);});
+  saveList(UK,ubs);
+  const eqs=getList(EK,{});
+  Object.entries(EQUIPOS_DEFAULT).forEach(([t,l])=>{
+    eqs[t]=(eqs[t]||[]).map(e=>e==='JCB 436 Engorda'?'JCB 436 (Engorda)':e); // nombre oficial
+    eqs[t]=[...new Set(eqs[t])];
+    l.forEach(e=>{if(!eqs[t].includes(e))eqs[t].push(e);});
+  });
+  saveList(EK,eqs);
+}
+seedListas();
+
+// ═══════════════════ NAVEGACIÓN ═══════════════════
+function goPage(n){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.nb').forEach(b=>b.classList.remove('on'));
+  document.getElementById('page-'+n).classList.add('on');
+  document.querySelectorAll('.nb')[{chk:0,dash:1,mant:2,hist:3,cfg:4}[n]].classList.add('on');
+  if(n==='dash') renderDash();
+  if(n==='mant') renderMant();
+  if(n==='hist') renderHist();
+  if(n==='cfg') renderCfg();
+}
+
+// ═══════════════════ CHECKLIST ═══════════════════
+function elegirTipo(t){
+  tipoActual=t; respuestas={};
+  const def=CHECKLISTS[t];
+  document.getElementById('chk-titulo').textContent='Checklist '+def.nombre;
+  const tot=def.secciones.reduce((a,s)=>a+s.items.length,0);
+  document.getElementById('chk-subtitulo').textContent=tot+' puntos de revisión · '+def.secciones.length+' secciones';
+  // selects
+  const eqs=getList(EK,EQUIPOS_DEFAULT)[t]||[];
+  document.getElementById('f-equipo').innerHTML=eqs.map(e=>`<option>${e}</option>`).join('');
+  document.getElementById('f-operador').innerHTML=getList(OK,OPERADORES_DEFAULT).map(o=>`<option>${o}</option>`).join('');
+  const uop=localStorage.getItem('pafal_chk_ultimo_op');
+  if(uop) document.getElementById('f-operador').value=uop;
+  document.getElementById('f-ubicacion').innerHTML=getList(UK,UBICACIONES_DEFAULT).map(u=>`<option>${u}</option>`).join('');
+  renderSecciones();
+  document.getElementById('chk-paso1').style.display='none';
+  document.getElementById('chk-paso2').style.display='block';
+  window.scrollTo(0,0);
+}
+function volverPaso1(){
+  if(Object.keys(respuestas).length && !confirm('¿Salir sin guardar? Se perderá lo marcado.')) return;
+  document.getElementById('chk-paso2').style.display='none';
+  document.getElementById('chk-paso1').style.display='block';
+  tipoActual=null; respuestas={};
+}
+function renderSecciones(){
+  const def=CHECKLISTS[tipoActual];
+  document.getElementById('chk-secciones').innerHTML=def.secciones.map((s,si)=>`
+    <div class="sec">
+      <div class="sec-hd">
+        <span class="sec-name"><i class="ti ${s.icono}"></i>${s.nombre}</span>
+        <button class="sec-ok" id="secok-${si}" onclick="seccionOK(${si})"><i class="ti ti-checks" style="font-size:15px"></i>TODO OK</button>
+      </div>
+      ${s.items.map((it,ii)=>`
+        <div class="itm" id="itm-${si}-${ii}">
+          <div class="itm-name">${it.t}${it.crit?' <span class="crit">(*)</span>':''}</div>
+          <div class="itm-btns">
+            <button class="ib ok" id="ib-${si}-${ii}-ok" onclick="marcar(${si},${ii},'ok')">OK</button>
+            <button class="ib lv" id="ib-${si}-${ii}-lv" onclick="marcar(${si},${ii},'lv')">L</button>
+            <button class="ib gr" id="ib-${si}-${ii}-gr" onclick="marcar(${si},${ii},'gr')">G</button>
+          </div>
+        </div>`).join('')}
+    </div>`).join('');
+  updProgreso();
+}
+function marcar(si,ii,val){
+  respuestas[si+'-'+ii]=val;
+  ['ok','lv','gr'].forEach(v=>document.getElementById(`ib-${si}-${ii}-${v}`).classList.toggle('on',v===val));
+  const row=document.getElementById(`itm-${si}-${ii}`);
+  row.className='itm'+(val==='lv'?' f-lv':val==='gr'?' f-gr':'');
+  checkSecDone(si); updProgreso();
+}
+function seccionOK(si){
+  CHECKLISTS[tipoActual].secciones[si].items.forEach((_,ii)=>marcar(si,ii,'ok'));
+}
+function checkSecDone(si){
+  const items=CHECKLISTS[tipoActual].secciones[si].items;
+  const allOk=items.every((_,ii)=>respuestas[si+'-'+ii]==='ok');
+  const b=document.getElementById('secok-'+si);
+  b.classList.toggle('done',allOk);
+  b.innerHTML=allOk?'<i class="ti ti-check" style="font-size:15px"></i>LISTO':'<i class="ti ti-checks" style="font-size:15px"></i>TODO OK';
+}
+function updProgreso(){
+  const def=CHECKLISTS[tipoActual]; if(!def) return;
+  const tot=def.secciones.reduce((a,s)=>a+s.items.length,0);
+  const n=Object.keys(respuestas).length;
+  document.getElementById('prog-n').textContent=n;
+  document.getElementById('prog-t').textContent=tot;
+  document.getElementById('prog-fill').style.width=(n/tot*100)+'%';
+  document.getElementById('btn-guardar').disabled=n<tot;
+  // banner crítico
+  let critGrave=false;
+  def.secciones.forEach((s,si)=>s.items.forEach((it,ii)=>{
+    if(it.crit && respuestas[si+'-'+ii]==='gr') critGrave=true;
+  }));
+  document.getElementById('crit-banner').style.display=critGrave?'flex':'none';
+}
+
+async function guardarChecklist(){
+  const def=CHECKLISTS[tipoActual];
+  const horo=document.getElementById('f-horometro').value.trim();
+  if(!horo){showToast('Falta el horómetro','t-err');document.getElementById('f-horometro').focus();return;}
+
+  const fallas=[]; let nLv=0,nGr=0,critGr=false;
+  def.secciones.forEach((s,si)=>s.items.forEach((it,ii)=>{
+    const v=respuestas[si+'-'+ii];
+    if(v==='lv'){nLv++;fallas.push({item:s.nombre+' · '+it.t,sev:'LEVE',crit:!!it.crit});}
+    if(v==='gr'){nGr++;fallas.push({item:s.nombre+' · '+it.t,sev:'GRAVE',crit:!!it.crit});if(it.crit)critGr=true;}
+  }));
+  const resultado=nGr>0?'GRAVE':nLv>0?'LEVE':'OK';
+  const now=new Date();
+  const reg={
+    id:now.getTime(),
+    fecha:now.toLocaleDateString('es-CL'),
+    hora:now.toLocaleTimeString('es-CL',{hour:'2-digit',minute:'2-digit'}),
+    tipo:tipoActual, tipo_nombre:def.nombre,
+    equipo:document.getElementById('f-equipo').value,
+    operador:document.getElementById('f-operador').value,
+    horometro:horo,
+    ubicacion:document.getElementById('f-ubicacion').value,
+    turno:document.getElementById('f-turno').value,
+    resultado, n_leve:nLv, n_grave:nGr, crit_grave:critGr,
+    fallas, obs:document.getElementById('f-obs').value.trim(),
+    synced:false
+  };
+  const regs=getRegs(); regs.unshift(reg); saveRegs(regs);
+  localStorage.setItem('pafal_chk_ultimo_op',reg.operador);
+
+  showOverlay('Enviando a Google Sheets...');
+  await enviarSheets(reg);
+  hideOverlay();
+
+  updHdr();
+  showToast(resultado==='OK'?'Checklist guardado — Equipo operativo ✓':
+    resultado==='LEVE'?'Guardado — hay observaciones leves':
+    'Guardado — FALLA GRAVE registrada','t-'+(resultado==='OK'?'ok':resultado==='LEVE'?'info':'err'));
+
+  // Si hay falla grave: ofrecer ingreso directo a mantención
+  if(resultado==='GRAVE' && !getMants().some(m=>m.estado==='ABIERTA'&&m.equipo===reg.equipo)){
+    setTimeout(async()=>{
+      if(confirm('⚠ FALLA GRAVE en '+reg.equipo+'\n\n¿Ingresar el equipo a MANTENCIÓN ahora?\n(Se copiará el detalle de las fallas)')){
+        const now2=new Date();
+        const m={
+          id:now2.getTime(), estado:'ABIERTA',
+          tipo:reg.tipo, tipo_nombre:reg.tipo_nombre, equipo:reg.equipo,
+          motivo:'Falla detectada en checklist',
+          detalle:reg.fallas.filter(f=>f.sev==='GRAVE').map(f=>f.item).join(' | '),
+          reportado:reg.operador,
+          inicio_ts:now2.getTime(),
+          fecha_inicio:now2.toLocaleDateString('es-CL'),
+          hora_inicio:now2.toLocaleTimeString('es-CL',{hour:'2-digit',minute:'2-digit'}),
+          synced:false
+        };
+        const ms=getMants(); ms.unshift(m); saveMants(ms);
+        await enviarMantSheets(m,'abrir');
+        updHdr();
+        showToast(reg.equipo+' ingresado a mantención','t-info');
+        goPage('mant');
+      } else goPage('dash');
+    },700);
+  } else setTimeout(()=>goPage('dash'),1400);
+
+  // reset
+  respuestas={}; tipoActual=null;
+  document.getElementById('f-horometro').value=''; document.getElementById('f-obs').value='';
+  document.getElementById('chk-paso2').style.display='none';
+  document.getElementById('chk-paso1').style.display='block';
+}
+
+// fetch con timeout para no dejar la app colgada sin señal
+function fetchT(url,opt={},ms=15000){
+  const ctl=new AbortController();
+  const t=setTimeout(()=>ctl.abort(),ms);
+  return fetch(url,{...opt,signal:ctl.signal}).finally(()=>clearTimeout(t));
+}
+
+async function enviarSheets(reg){
+  if(SHEETS_URL.includes('PEGAR_URL')) return false;
+  try{
+    await fetchT(SHEETS_URL,{method:'POST',mode:'no-cors',
+      headers:{'Content-Type':'text/plain;charset=utf-8'},
+      body:JSON.stringify({
+        id:reg.id,fecha:reg.fecha,hora:reg.hora,tipo:reg.tipo_nombre,equipo:reg.equipo,
+        operador:reg.operador,horometro:reg.horometro,ubicacion:reg.ubicacion,turno:reg.turno,
+        resultado:reg.resultado,n_leve:reg.n_leve,n_grave:reg.n_grave,
+        crit_grave:reg.crit_grave?'SI':'NO',
+        fallas:reg.fallas.map(f=>`[${f.sev}${f.crit?'*':''}] ${f.item}`).join(' | '),
+        obs:reg.obs
+      })});
+    const regs=getRegs(),i=regs.findIndex(r=>r.id===reg.id);
+    if(i>=0){regs[i].synced=true;saveRegs(regs);}
+    return true;
+  }catch(e){return false;}
+}
+
+async function recargarSheets(){
+  if(SHEETS_URL.includes('PEGAR_URL')){showToast('Configura primero la URL de Apps Script','t-err');return;}
+  showOverlay('Actualizando desde Sheets...');
+  try{
+    const res=await fetchT(SHEETS_URL+'?action=get&t='+Date.now(),{redirect:'follow',cache:'no-store'});
+    if(res.ok){
+      const data=await res.json();
+      if(data.ok&&data.registros){
+        // fusiona: mantiene locales no sincronizados
+        const locales=getRegs().filter(r=>!r.synced);
+        const remotos=data.registros.map(r=>({...r,synced:true}));
+        const ids=new Set(remotos.map(r=>String(r.id)));
+        saveRegs([...locales.filter(l=>!ids.has(String(l.id))),...remotos]
+          .sort((a,b)=>b.id-a.id));
+        if(data.mantenciones){
+          const mLoc=getMants().filter(m=>!m.synced);
+          const mRem=data.mantenciones.map(m=>({...m,synced:true}));
+          const mIds=new Set(mRem.map(m=>String(m.id)));
+          saveMants([...mLoc.filter(l=>!mIds.has(String(l.id))),...mRem]
+            .sort((a,b)=>b.id-a.id));
+        }
+        updHdr(); renderDash(); renderHist(); renderMant();
+        showToast('Datos actualizados desde Sheets ✓','t-ok');
+      } else showToast('Sheets sin datos aún','t-info');
+    } else throw new Error('HTTP '+res.status);
+  }catch(e){
+    const pend=getRegs().filter(r=>!r.synced); let c=0;
+    for(const r of pend){if(await enviarSheets(r))c++;}
+    showToast(c>0?c+' registro(s) sincronizado(s) ✓':'Sin conexión — datos locales','t-info');
+  }finally{hideOverlay(); renderHist();}
+}
+
+// ═══════════════════ DASHBOARD ═══════════════════
+function renderDash(){
+  const regs=getRegs();
+  const eqTodos=getList(EK,EQUIPOS_DEFAULT);
+  const enMant=new Set(getMants().filter(m=>m.estado==='ABIERTA').map(m=>m.equipo));
+  // último checklist por equipo
+  const ult={};
+  regs.forEach(r=>{const k=r.equipo;if(!ult[k]||r.id>ult[k].id)ult[k]=r;});
+  let ok=0,lv=0,gr=0;
+  const iconos={excavadora:'ti-backhoe',cargador:'ti-bulldozer',camion:'ti-truck',
+    'Excavadora':'ti-backhoe','Cargador Frontal':'ti-bulldozer','Camión Tolva':'ti-truck'};
+  const hoy=new Date().toLocaleDateString('es-CL');
+  let html='';
+  Object.entries(eqTodos).forEach(([tipo,lista])=>{
+    lista.forEach(eq=>{
+      const r=ult[eq];
+      const mant=enMant.has(eq);
+      const res=r?r.resultado:null;
+      if(mant){gr++;}
+      else if(res==='OK')ok++;else if(res==='LEVE')lv++;else if(res==='GRAVE')gr++;
+      const bad=mant?'b-gr':res==='GRAVE'?'b-gr':res==='LEVE'?'b-lv':res==='OK'?'b-ok':'b-na';
+      const btxt=mant?'En mantención':res==='GRAVE'?'Falla grave':res==='LEVE'?'Obs. leves':res==='OK'?'Operativo':'Sin checklist';
+      const icoBg=mant?'var(--rl)':res==='GRAVE'?'var(--rl)':res==='LEVE'?'var(--al)':'var(--gl)';
+      const icoCl=mant?'var(--red)':res==='GRAVE'?'var(--red)':res==='LEVE'?'var(--amber)':'var(--green)';
+      const esHoy=r&&r.fecha===hoy;
+      html+=`<div class="dash-eq">
+        <div class="de-hd">
+          <div class="de-ico" style="background:${(r||mant)?icoBg:'#eef1f7'}">
+            <i class="ti ${mant?'ti-tool':iconos[tipo]||'ti-tractor'}" style="color:${(r||mant)?icoCl:'var(--hint)'}"></i></div>
+          <div><div class="de-name">${eq}</div>
+            <div class="de-sub">${r?(esHoy?'Revisado hoy '+r.hora:'Último: '+r.fecha+' '+r.hora):'Nunca revisado'}</div></div>
+          <span class="de-badge ${bad}">${btxt}</span>
+        </div>
+        ${r?`<div class="de-grid">
+          <div class="de-cell"><div class="l">Operador</div><div class="v">${r.operador}</div></div>
+          <div class="de-cell"><div class="l">Ubicación</div><div class="v">${r.ubicacion}</div></div>
+          <div class="de-cell"><div class="l">Horómetro</div><div class="v">${r.horometro} hrs</div></div>
+          <div class="de-cell"><div class="l">Turno</div><div class="v">${r.turno}</div></div>
+        </div>
+        ${(r.fallas&&r.fallas.length)?`<div class="de-fallas ${r.resultado==='GRAVE'?'gr':''}">
+          <b>${r.n_grave>0?r.n_grave+' falla(s) grave(s)':''}${r.n_grave>0&&r.n_leve>0?' · ':''}${r.n_leve>0?r.n_leve+' leve(s)':''}</b>
+          <ul>${r.fallas.map(f=>`<li>${typeof f==='string'?f:'['+f.sev+(f.crit?'*':'')+'] '+f.item}</li>`).join('')}</ul>
+        </div>`:''}`:''}
+      </div>`;
+    });
+  });
+  document.getElementById('k-ok').textContent=ok;
+  document.getElementById('k-lv').textContent=lv;
+  document.getElementById('k-gr').textContent=gr;
+  document.getElementById('dash-list').innerHTML=html||'<div class="empty"><i class="ti ti-database-off"></i><p>Sin equipos configurados</p></div>';
+}
+
+// ═══════════════════ MANTENCIÓN ═══════════════════
+const getMants=()=>JSON.parse(localStorage.getItem(MK)||'[]');
+const saveMants=m=>localStorage.setItem(MK,JSON.stringify(m));
+let mantCerrandoId=null;
+
+const TIPO_NOM={excavadora:'Excavadora',cargador:'Cargador Frontal',camion:'Camión Tolva'};
+
+function durTxt(hrs){
+  if(hrs<24) return hrs.toFixed(1)+' hrs';
+  const d=Math.floor(hrs/24), h=Math.round(hrs%24);
+  return d+' día'+(d>1?'s':'')+(h?' '+h+' hrs':'');
+}
+
+function mantEquipos(){
+  const t=document.getElementById('m-tipo').value;
+  const eqs=getList(EK,EQUIPOS_DEFAULT)[t]||[];
+  document.getElementById('m-equipo').innerHTML=eqs.map(e=>`<option>${e}</option>`).join('');
+}
+
+function renderMant(){
+  mantEquipos();
+  document.getElementById('m-reporta').innerHTML=
+    getList(OK,OPERADORES_DEFAULT).map(o=>`<option>${o}</option>`).join('');
+  const mants=getMants();
+  const abiertas=mants.filter(m=>m.estado==='ABIERTA');
+
+  // ── activas ──
+  const el=document.getElementById('mant-activas');
+  if(!abiertas.length){
+    el.innerHTML=`<div class="card" style="background:var(--gl);border-color:var(--gb)">
+      <div style="display:flex;align-items:center;gap:10px">
+        <i class="ti ti-circle-check" style="font-size:26px;color:var(--green)"></i>
+        <div style="font-size:14px;font-weight:800;color:var(--green)">Ningún equipo en mantención</div>
+      </div></div>`;
+  } else {
+    el.innerHTML=abiertas.map(m=>{
+      const hrs=(Date.now()-m.inicio_ts)/36e5;
+      return `<div class="card" style="background:var(--al);border:1.5px solid var(--ab)">
+        <div style="display:flex;align-items:center;gap:11px;margin-bottom:10px">
+          <div class="de-ico" style="background:#fff"><i class="ti ti-tool" style="color:var(--amber)"></i></div>
+          <div style="flex:1"><div class="de-name">${m.equipo}</div>
+            <div class="de-sub">${m.tipo_nombre} · Ingresó ${m.fecha_inicio} ${m.hora_inicio}</div></div>
+          <div style="text-align:right">
+            <div style="font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:var(--amber)">Detenido hace</div>
+            <div style="font-size:19px;font-weight:900;color:var(--amber);letter-spacing:-.5px">${durTxt(hrs)}</div>
+          </div>
+        </div>
+        <div style="font-size:12.5px;line-height:1.55;background:#fff;border-radius:10px;padding:10px 12px;margin-bottom:11px">
+          <b>${m.motivo}</b>${m.detalle?' — '+m.detalle:''}<br>
+          <span style="color:var(--hint);font-size:11px">Reportado por: ${m.reportado}</span>
+        </div>
+        <button class="btn" style="background:var(--green);color:#fff" onclick="modalCerrar(${m.id})">
+          <i class="ti ti-circle-check" style="font-size:18px"></i>FINALIZAR MANTENCIÓN
+        </button>
+      </div>`;
+    }).join('');
+  }
+
+  // ── reportes cerrados ──
+  const cerradas=mants.filter(m=>m.estado==='CERRADA').sort((a,b)=>b.fin_ts-a.fin_ts);
+  const h=document.getElementById('mant-hist');
+  if(!cerradas.length){h.innerHTML='<div class="empty"><i class="ti ti-report-off"></i><p>Sin mantenciones finalizadas aún</p></div>';return;}
+  h.innerHTML=cerradas.slice(0,30).map(m=>`
+    <div style="border:1px solid var(--border);border-radius:13px;padding:13px 14px;margin-bottom:10px;background:#fafbfd">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px">
+        <span style="font-size:14px;font-weight:800">${m.equipo}</span>
+        <span style="font-size:13px;font-weight:900;color:var(--navy3)">${durTxt(m.duracion_hrs)}</span>
+      </div>
+      <div style="font-size:11.5px;color:var(--muted);margin-top:4px;line-height:1.55">
+        <b>Motivo:</b> ${m.motivo}${m.detalle?' — '+m.detalle:''}<br>
+        <b>Trabajo:</b> ${m.trabajo||'—'}${m.mecanico?' · <b>Por:</b> '+m.mecanico:''}<br>
+        <span style="color:var(--hint)">${m.fecha_inicio} ${m.hora_inicio} → ${m.fecha_fin} ${m.hora_fin} · Reportó: ${m.reportado}</span>
+      </div>
+      <span class="sbadge ${m.synced?'sb-ok':'sb-pend'}" style="margin-top:7px">
+        <i class="ti ti-${m.synced?'cloud-check':'clock'}" style="font-size:11px"></i>${m.synced?'Sincronizado':'Pendiente sync'}</span>
+    </div>`).join('');
+}
+
+function abrirMantencion(){
+  const equipo=document.getElementById('m-equipo').value;
+  if(!equipo)return showToast('Selecciona el equipo','t-err');
+  const detalle=document.getElementById('m-detalle').value.trim();
+  if(getMants().some(m=>m.estado==='ABIERTA'&&m.equipo===equipo))
+    return showToast('Ese equipo YA está en mantención','t-err');
+  const now=new Date();
+  const m={
+    id:now.getTime(), estado:'ABIERTA',
+    tipo:document.getElementById('m-tipo').value,
+    tipo_nombre:TIPO_NOM[document.getElementById('m-tipo').value],
+    equipo, motivo:document.getElementById('m-motivo').value, detalle,
+    reportado:document.getElementById('m-reporta').value,
+    inicio_ts:now.getTime(),
+    fecha_inicio:now.toLocaleDateString('es-CL'),
+    hora_inicio:now.toLocaleTimeString('es-CL',{hour:'2-digit',minute:'2-digit'}),
+    synced:false
+  };
+  const ms=getMants(); ms.unshift(m); saveMants(ms);
+  document.getElementById('m-detalle').value='';
+  enviarMantSheets(m,'abrir').then(()=>renderMant());
+  renderMant(); updHdr();
+  showToast('Equipo ingresado a mantención','t-info');
+}
+
+function modalCerrar(id){
+  mantCerrandoId=id;
+  const m=getMants().find(x=>x.id===id); if(!m)return;
+  const hrs=(Date.now()-m.inicio_ts)/36e5;
+  document.getElementById('mm-info').innerHTML=
+    `<b>${m.equipo}</b> — ${m.motivo}${m.detalle?'<br>'+m.detalle:''}<br>
+     Ingresó: ${m.fecha_inicio} ${m.hora_inicio} · <b>Tiempo detenido: ${durTxt(hrs)}</b>`;
+  document.getElementById('mm-trabajo').value='';
+  document.getElementById('mm-mecanico').value='';
+  document.getElementById('mant-modal').style.display='flex';
+}
+
+async function cerrarMantencion(){
+  const trabajo=document.getElementById('mm-trabajo').value.trim();
+  if(!trabajo)return showToast('Describe el trabajo realizado','t-err');
+  const ms=getMants(), i=ms.findIndex(x=>x.id===mantCerrandoId);
+  if(i<0)return;
+  const now=new Date();
+  const m=ms[i];
+  m.estado='CERRADA';
+  m.fin_ts=now.getTime();
+  m.fecha_fin=now.toLocaleDateString('es-CL');
+  m.hora_fin=now.toLocaleTimeString('es-CL',{hour:'2-digit',minute:'2-digit'});
+  m.duracion_hrs=+( (m.fin_ts-m.inicio_ts)/36e5 ).toFixed(1);
+  m.trabajo=trabajo;
+  m.mecanico=document.getElementById('mm-mecanico').value.trim();
+  m.synced=false;
+  saveMants(ms);
+  document.getElementById('mant-modal').style.display='none';
+
+  showOverlay('Enviando reporte a Google Sheets...');
+  await enviarMantSheets(m,'cerrar');
+  hideOverlay();
+  renderMant(); updHdr();
+  showToast('Mantención finalizada — '+m.equipo+' detenido '+durTxt(m.duracion_hrs)+' ✓','t-ok');
+}
+
+async function enviarMantSheets(m,accion){
+  if(SHEETS_URL.includes('PEGAR_URL')) return false;
+  try{
+    await fetchT(SHEETS_URL,{method:'POST',mode:'no-cors',
+      headers:{'Content-Type':'text/plain;charset=utf-8'},
+      body:JSON.stringify({
+        registro:'mantencion', accion,
+        id:m.id, tipo:m.tipo_nombre, equipo:m.equipo, motivo:m.motivo,
+        detalle:m.detalle||'', reportado:m.reportado,
+        fecha_inicio:m.fecha_inicio, hora_inicio:m.hora_inicio,
+        fecha_fin:m.fecha_fin||'', hora_fin:m.hora_fin||'',
+        duracion_hrs:m.duracion_hrs||'', trabajo:m.trabajo||'',
+        mecanico:m.mecanico||'', estado:m.estado
+      })});
+    const ms=getMants(),i=ms.findIndex(x=>x.id===m.id);
+    if(i>=0){ms[i].synced=true;saveMants(ms);}
+    return true;
+  }catch(e){return false;}
+}
+
+// ═══════════════════ HISTORIAL ═══════════════════
+function renderHist(){
+  const regs=getRegs();
+  const pend=regs.filter(r=>!r.synced).length;
+  const sd=document.getElementById('sync-dot'),st=document.getElementById('sync-txt');
+  if(pend===0){sd.style.background='var(--green)';st.textContent='Todo sincronizado';}
+  else{sd.style.background='var(--amber)';st.textContent=pend+' pendiente(s)';}
+  const el=document.getElementById('hist-list');
+  if(!regs.length){el.innerHTML='<div class="empty"><i class="ti ti-database-off"></i><p>Sin checklists aún</p></div>';return;}
+  el.innerHTML=regs.slice(0,60).map(r=>{
+    const cls=r.resultado==='OK'?'ok':r.resultado==='LEVE'?'lv':'gr';
+    const ico=r.resultado==='OK'?'circle-check':r.resultado==='LEVE'?'alert-triangle':'alert-octagon';
+    return `<div class="mi">
+      <div class="mi-ico ico-${cls}"><i class="ti ti-${ico}"></i></div>
+      <div class="mi-body">
+        <div class="mi-row"><span class="mi-eq">${r.equipo}</span>
+          <span style="font-size:11px;font-weight:800;color:var(--${cls==='ok'?'green':cls==='lv'?'amber':'red'})">${r.resultado}</span></div>
+        <div class="mi-sub">${r.fecha} · ${r.hora} · ${r.operador} · ${r.ubicacion} · ${r.horometro} hrs</div>
+        ${r.obs?`<div class="mi-sub"><i class="ti ti-message-2" style="font-size:11px"></i> ${r.obs}</div>`:''}
+        <span class="sbadge ${r.synced?'sb-ok':'sb-pend'}">
+          <i class="ti ti-${r.synced?'cloud-check':'clock'}" style="font-size:11px"></i>${r.synced?'Sincronizado':'Pendiente sync'}</span>
+      </div></div>`;
+  }).join('');
+}
+
+// ═══════════════════ CONFIG ═══════════════════
+function renderCfg(){renderOpList();renderUbList();renderEqCfg();}
+function mkList(cid,items,delFn){
+  document.getElementById(cid).innerHTML=items.length?items.map((x,i)=>`
+    <div class="eq-item"><span>${x}</span>
+      <button class="eq-del" onclick="${delFn}(${i})"><i class="ti ti-trash" style="font-size:15px"></i></button>
+    </div>`).join(''):'<div style="font-size:12px;color:var(--hint);padding:6px">Lista vacía</div>';
+}
+function renderOpList(){mkList('op-list',getList(OK,OPERADORES_DEFAULT),'delOperador');}
+function renderUbList(){mkList('ub-list',getList(UK,UBICACIONES_DEFAULT),'delUbicacion');}
+function renderEqCfg(){
+  const t=document.getElementById('cfg-tipo').value;
+  mkList('eqcfg-list',(getList(EK,EQUIPOS_DEFAULT)[t]||[]),'delEquipo');
+}
+function agregarOperador(){
+  const v=document.getElementById('op-nuevo').value.trim();
+  if(!v)return showToast('Escribe el nombre','t-err');
+  const l=getList(OK,OPERADORES_DEFAULT);
+  if(l.includes(v))return showToast('Ya existe','t-err');
+  l.push(v);saveList(OK,l);document.getElementById('op-nuevo').value='';renderOpList();showToast('Operador agregado ✓','t-ok');
+}
+function delOperador(i){const l=getList(OK,OPERADORES_DEFAULT);if(!confirm('¿Eliminar "'+l[i]+'"?'))return;l.splice(i,1);saveList(OK,l);renderOpList();}
+function agregarUbicacion(){
+  const v=document.getElementById('ub-nuevo').value.trim();
+  if(!v)return showToast('Escribe el sector','t-err');
+  const l=getList(UK,UBICACIONES_DEFAULT);
+  if(l.includes(v))return showToast('Ya existe','t-err');
+  l.push(v);saveList(UK,l);document.getElementById('ub-nuevo').value='';renderUbList();showToast('Sector agregado ✓','t-ok');
+}
+function delUbicacion(i){const l=getList(UK,UBICACIONES_DEFAULT);if(!confirm('¿Eliminar "'+l[i]+'"?'))return;l.splice(i,1);saveList(UK,l);renderUbList();}
+function agregarEquipo(){
+  const v=document.getElementById('eq-nuevo').value.trim();
+  if(!v)return showToast('Escribe el nombre del equipo','t-err');
+  const t=document.getElementById('cfg-tipo').value;
+  const all=getList(EK,EQUIPOS_DEFAULT);
+  all[t]=all[t]||[];
+  if(all[t].includes(v))return showToast('Ya existe','t-err');
+  all[t].push(v);saveList(EK,all);document.getElementById('eq-nuevo').value='';renderEqCfg();showToast('Equipo agregado ✓','t-ok');
+}
+function delEquipo(i){
+  const t=document.getElementById('cfg-tipo').value;
+  const all=getList(EK,EQUIPOS_DEFAULT);
+  if(!confirm('¿Eliminar "'+all[t][i]+'"?'))return;
+  all[t].splice(i,1);saveList(EK,all);renderEqCfg();
+}
+
+async function diagnostico(){
+  const out=document.getElementById('diag-out');
+  out.textContent='═ DIAGNÓSTICO PAFAL ═\n';
+  out.textContent+='1) URL configurada: '+(SHEETS_URL.includes('PEGAR_URL')?'❌ NO':'✓ ...'+SHEETS_URL.slice(-20))+'\n';
+  if(SHEETS_URL.includes('PEGAR_URL'))return;
+  out.textContent+='2) Internet: '+(navigator.onLine?'✓ Con señal':'❌ SIN SEÑAL')+'\n';
+  out.textContent+='3) Probando GET al Apps Script...\n';
+  try{
+    const res=await fetchT(SHEETS_URL+'?action=get&t='+Date.now(),{redirect:'follow',cache:'no-store'});
+    out.textContent+='   HTTP: '+res.status+'\n';
+    const txt=await res.text();
+    if(txt.trim().startsWith('<')){
+      out.textContent+='❌ El servidor devolvió una página HTML, no datos.\nCAUSA TÍPICA: la implementación no está como\n"Aplicación web / Cualquier usuario", o pide login.\nSOLUCIÓN: Implementar > Administrar implementaciones >\neditar (lápiz) > Acceso: Cualquier usuario > Nueva versión.';
+      return;
+    }
+    const data=JSON.parse(txt);
+    out.textContent+='   JSON: ✓  ok='+data.ok+'\n';
+    out.textContent+='   Checklists en Sheet: '+(data.registros?data.registros.length:0)+'\n';
+    out.textContent+='   Mantenciones en Sheet: '+(data.mantenciones?data.mantenciones.length:0)+'\n';
+    out.textContent+='   Pendientes en teléfono: '+(getRegs().filter(r=>!r.synced).length+getMants().filter(m=>!m.synced).length)+'\n';
+    out.textContent+='✓ CONEXIÓN CORRECTA';
+  }catch(e){
+    out.textContent+='❌ ERROR: '+e.message+'\nRevisa en orden:\n1) La URL termina en /exec (no /library ni /dev)\n2) Implementación: Aplicación web + Cualquier usuario\n3) Tras cambiar código: Nueva versión (no basta guardar)\n4) Ejecuta verificar() en el editor de Apps Script';
+  }
+}
+function borrarLocal(){
+  if(!confirm('¿Borrar TODOS los datos locales de este teléfono?'))return;
+  if(!confirm('Confirma otra vez: se borrarán checklists locales (los ya enviados a Sheets se conservan allá).'))return;
+  localStorage.removeItem(SK);updHdr();renderDash();renderHist();showToast('Datos locales borrados','t-info');
+}
+
+// ═══════════════════ UTILIDADES ═══════════════════
+function updHdr(){
+  const regs=getRegs();
+  const hoy=new Date().toLocaleDateString('es-CL');
+  document.getElementById('hdr-hoy').textContent=regs.filter(r=>r.fecha===hoy).length;
+  document.getElementById('hdr-graves').textContent=getMants().filter(m=>m.estado==='ABIERTA').length;
+  document.getElementById('hdr-pend').textContent=
+    regs.filter(r=>!r.synced).length+getMants().filter(m=>!m.synced).length;
+}
+function showToast(msg,cls){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.className='toast '+cls;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3200);
+}
+function showOverlay(m){document.getElementById('overlay-msg').textContent=m||'Cargando...';document.getElementById('overlay').style.display='flex';}
+function hideOverlay(){document.getElementById('overlay').style.display='none';}
+
+// ═══════════════════ INICIO ═══════════════════
+document.getElementById('hdr-fecha').textContent=
+  new Date().toLocaleDateString('es-CL',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+updHdr();
+async function reintentarPendientes(){
+  if(!navigator.onLine) return;
+  const pend=getRegs().filter(r=>!r.synced);
+  for(const r of pend){await enviarSheets(r);}
+  const mPend=getMants().filter(m=>!m.synced);
+  for(const m of mPend){await enviarMantSheets(m,m.estado==='CERRADA'?'cerrar':'abrir');}
+  updHdr();
+}
+(async()=>{await reintentarPendientes();})();
+setInterval(reintentarPendientes,60000);          // cada 60 segundos
+window.addEventListener('online',reintentarPendientes); // al recuperar señal
+</script>
+</body>
+</html>
